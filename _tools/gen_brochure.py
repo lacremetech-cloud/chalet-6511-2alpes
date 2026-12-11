@@ -79,7 +79,7 @@ em{font-style:italic;color:var(--miel)}
 /* Couverture */
 .cover{padding:0;color:#fff;background:var(--nuit);--miel:var(--ambre)}
 .cover>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.cover::before{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(8,12,19,.94) 0%,rgba(8,12,19,.45) 42%,rgba(8,12,19,.1) 68%,rgba(8,12,19,.55) 100%);z-index:1}
+.cover::before{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(8,12,19,.90) 0%,rgba(8,12,19,.30) 40%,rgba(8,12,19,0) 62%,rgba(8,12,19,.22) 100%);z-index:1}
 .cover::after{content:'';position:absolute;inset:7mm;border:1px solid rgba(226,168,92,.45);z-index:2;pointer-events:none}
 .cover__c{position:relative;z-index:3;height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:20mm 18mm 18mm}
 .cover__brand img{width:42mm;height:auto;display:block}
@@ -344,7 +344,7 @@ def build():
             f'<section class="page{(" " + cls) if cls else ""}{active}" data-page="{num[0]}">\n{body}\n{f}\n</section>')
 
     # 01 — Couverture
-    page(f'''{img("norma-salle-a-manger", 1400)}
+    page(f'''{img("norma-baie-neige", 1400)}
 <div class="cover__c">
   <div class="cover__brand"><img src="/assets/brand/prodigio-blanc.png" alt="Prodigio" /><small>Immobilier d'exception</small></div>
   <div class="cover__title">
