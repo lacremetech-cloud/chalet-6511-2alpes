@@ -28,6 +28,35 @@ LES INTERDITS DU BRIEF DE PRODUCTION, RESPECTES ICI SANS EXCEPTION.
   - « De fin novembre a debut juillet », jamais « huit mois » ni « toute
     l'annee ».
 
+MISE EN PAGE.
+
+Chaque page interieure porte un en-tete courant (la marque a gauche, la
+section en chiffres romains a droite) et se remplit jusqu'au pied : la
+derniere photo d'une page porte la classe « grow » et absorbe le blanc
+restant. Les dispositifs editoriaux sont trois : la citation en marge
+(.quote), le bloc photo/texte alterne gauche-droite (.feat / .feat--rev), et
+la photo a fond perdu (.bleed). Les legendes sont dans la photo, en bandeau,
+parce qu'un .photo a hauteur fixe et overflow:hidden les rognait dessous.
+
+Les dessins sont traces en SVG, en coordonnees, pas importes : sommet,
+chalet, flocon, sapin, ligne de crete. Ils prennent la couleur du texte qui
+les porte. Le bronze reste l'accent de marque ; le bleu glacier et le vert
+sapin n'interviennent que sur les deux cartes de saison.
+
+DEUX PIEGES DE RENDU, corriges ici et a ne pas reintroduire.
+
+  - Chrome compose la feuille A4 a 794 px de large. Les media queries de la
+    version mobile, ecrites en max-width:906px, s'appliquaient donc AUSSI au
+    PDF : la brochure sortait en mise en page telephone, colonnes empilees et
+    bas de page coupes. Elles sont desormais en « screen and ».
+  - En impression, la page etait en display:block, donc la colonne flex ne
+    jouait pas et « grow » ne remplissait rien. Le bloc @media print remet la
+    colonne flex et redonne les regles de remplissage.
+
+Le modele mobile « une page = un ecran » a ete abandonne : il reposait sur un
+facteur d'echelle calcule en JavaScript qui n'a jamais ete ecrit, et coupait
+simplement le texte. Une page a la fois, mais elle defile.
+
 PHOTOS ECARTEES, sur consigne du brief : l'espace de projection (decor date)
 et le niveau -2 (mur rouge). La cuisine de Gilda est recadree pour sortir le
 sol rouge du champ.
@@ -47,7 +76,7 @@ CONTACT_URL = ""
 WA_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.4 1.3 4.9L2 22l5.3-1.4c1.4.8 3 1.2 4.7 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3.2.8.9-3.1-.2-.3c-.8-1.3-1.3-2.8-1.3-4.4C3.6 7.4 7.4 3.6 12 3.6s8.4 3.8 8.4 8.4-3.8 8.2-8.4 8.2z"/><path d="M17.5 14.4c-.3-.2-1.7-.9-2-1-.3-.1-.4-.2-.6.1-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5 0-.2 0-.4-.1-.5l-.9-2.1c-.2-.5-.4-.5-.6-.5h-.5c-.2 0-.5.1-.7.3-.3.3-1 .9-1 2.3s1 2.7 1.2 2.9c.1.2 2 3.1 5 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3z"/></svg>'
 
 CSS = r"""
-:root{--nuit:#0B1019;--bois:#0E141C;--miel:#8A6027;--cta:#8A5E25;--ambre:#E2A85C;--neige:#FAF7F1;--neige2:#EFE9DF;--glacier:#15120D;--glacier2:#8A6027;--givre:#EAF0F6;--givre2:#F3F6FA;--encre:#15120D;--gris:rgba(21,18,13,.66);--ligne:rgba(21,18,13,.16);--serif:'Cormorant Garamond','Times New Roman',serif;--sans:'Jost',-apple-system,sans-serif;--scale:1}
+:root{--nuit:#0B1019;--bois:#0E141C;--miel:#8A6027;--cta:#8A5E25;--ambre:#E2A85C;--neige:#FAF7F1;--neige2:#EFE9DF;--glacier:#15120D;--glacier2:#8A6027;--givre:#EAF0F6;--givre2:#F3F6FA;--encre:#15120D;--gris:rgba(21,18,13,.66);--ligne:rgba(21,18,13,.16);--sapin:#2E4637;--sapin-l:#8CA87B;--glace:#6E8899;--glace-l:#B2CADA;--serif:'Cormorant Garamond','Times New Roman',serif;--sans:'Jost',-apple-system,sans-serif;--scale:1}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 html,body{background:#15171B}
 body{font-family:var(--sans);color:var(--encre);font-size:10.5pt;line-height:1.55;font-weight:300;padding:1.25rem 1rem 6rem;-webkit-font-smoothing:antialiased}
@@ -59,17 +88,17 @@ em{font-style:italic;color:var(--miel)}
 .page--dark{background:var(--nuit);color:var(--neige);--miel:var(--ambre)}
 .page--wood{background:var(--bois);color:var(--neige);--miel:var(--ambre)}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
-.eyebrow{font-size:7pt;letter-spacing:.42em;text-transform:uppercase;color:var(--miel);margin-bottom:3mm;font-weight:400}
+.eyebrow{font-size:7pt;letter-spacing:.34em;text-transform:uppercase;color:var(--miel);margin-bottom:3mm;font-weight:400}
 .h2{font-family:var(--serif);font-weight:400;font-size:33pt;line-height:.98;letter-spacing:-.005em;margin-bottom:5mm}
 .rule{width:16mm;height:1px;background:var(--miel);margin:0 0 6mm}
 .body{color:var(--gris);margin-bottom:4mm}
 .page--dark .body,.page--wood .body{color:rgba(246,242,234,.75)}
 .photo{position:relative;overflow:hidden}
 .bleed{margin-left:-18mm;margin-right:-18mm;width:calc(100% + 36mm)}
-.bleed .cap{padding-left:18mm;padding-right:18mm}
+.bleed .cap{left:18mm}
 .photo img{width:100%;height:100%;object-fit:cover}
 .persp::after{content:attr(data-p);position:absolute;right:2.5mm;bottom:2mm;font-size:6pt;color:rgba(255,255,255,.85);text-shadow:0 1px 2px rgba(0,0,0,.6);letter-spacing:.04em}
-.cap{font-size:7.5pt;letter-spacing:.06em;color:var(--gris);margin-top:2.5mm}
+.cap{position:absolute;left:0;bottom:0;max-width:92%;margin:0;padding:1.8mm 4mm;background-color:rgba(12,14,18,.62);color:rgba(255,255,255,.94);font-size:6.6pt;letter-spacing:.16em;text-transform:uppercase;z-index:2}
 .page-num{position:absolute;bottom:10mm;right:18mm;font-size:7.5pt;letter-spacing:.3em;color:var(--gris)}
 .page--dark .page-num,.page--wood .page-num{color:rgba(246,242,234,.5)}
 .page-num::before{content:'';display:inline-block;width:6mm;height:1px;background:var(--miel);vertical-align:middle;margin-right:2.5mm}
@@ -114,15 +143,15 @@ em{font-style:italic;color:var(--miel)}
 /* Stats */
 .stats{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:7mm;border:0;margin:8mm 0 9mm}
 .stats div{border:0;border-top:1px solid var(--ligne);padding:3.5mm 0 0}
-.stats strong{display:block;font-family:var(--serif);font-weight:300;font-size:24pt;line-height:1;color:var(--miel);font-variant-numeric:lining-nums}
+.stats strong{display:block;font-family:var(--serif);font-weight:300;font-size:26pt;line-height:1;color:var(--miel);font-variant-numeric:lining-nums}
 .stats span{display:block;margin-top:2mm;font-size:7.5pt;letter-spacing:.14em;text-transform:uppercase;color:var(--gris)}
 .page--dark .stats div{border-top-color:rgba(246,242,234,.38)}
 .page--dark .stats span{color:rgba(246,242,234,.65)}
 .page--dark .stats strong{color:var(--ambre)}
 .checks{list-style:none;columns:2;column-gap:8mm}
-.checks li{position:relative;padding-left:6mm;margin-bottom:2.5mm;break-inside:avoid}
+.checks li{position:relative;padding-left:6mm;margin-bottom:3mm;font-size:9.5pt;break-inside:avoid}
 .checks li::before{content:'';position:absolute;left:0;top:.7em;width:3.5mm;height:1px;background:var(--miel)}
-.h3{font-family:var(--serif);font-size:15pt;font-weight:500;margin-bottom:3mm}
+.h3{font-family:var(--serif);font-size:16.5pt;font-weight:500;margin-bottom:3mm}
 /* Matières */
 .mat{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm;margin-top:5mm}
 .mat div{border-top:1px solid var(--miel);padding-top:3mm}
@@ -148,6 +177,8 @@ tr.star td{background:rgba(148,101,38,.08)}
 .lot-head .price span{font-size:7pt;letter-spacing:.2em;text-transform:uppercase;color:var(--gris)}
 .plan{background:#fff;border:1px solid var(--ligne);padding:3mm;height:150mm;display:flex;align-items:center;justify-content:center}
 .plan img{max-height:100%;width:auto;max-width:100%;object-fit:contain}
+.page--dark .plan,.page--wood .plan{background:var(--neige);border-color:rgba(246,242,234,.28)}
+.page--dark .photo:not(.bleed):not(.plan),.page--wood .photo:not(.bleed):not(.plan){box-shadow:0 7mm 18mm -8mm rgba(0,0,0,.9)}
 .specs{display:grid;grid-template-columns:repeat(4,1fr);gap:4mm;margin-top:5mm}
 .specs small{display:block;font-size:6.8pt;letter-spacing:.18em;text-transform:uppercase;color:var(--gris)}
 .specs strong{font-family:var(--serif);font-weight:500;font-size:12.5pt;line-height:1.2}
@@ -157,7 +188,7 @@ tr.star td{background:rgba(148,101,38,.08)}
 .lotbox li{padding:1mm 0 1mm 4.5mm;position:relative;break-inside:avoid}
 .lotbox li::before{content:'';position:absolute;left:0;top:.75em;width:2.5mm;height:1px;background:var(--miel)}
 .extra{margin-top:4mm;display:inline-block;background:rgba(148,101,38,.14);padding:1.5mm 3mm;font-size:8.5pt}
-/* TVA */
+/* Tableau de synthese des recettes */
 .sim{border:1px solid var(--ligne);margin:5mm 0}
 .sim div{display:flex;justify-content:space-between;padding:3.2mm 5mm;border-bottom:1px solid var(--ligne)}
 .sim div:last-child{border-bottom:0}
@@ -204,9 +235,9 @@ tr.star td{background:rgba(148,101,38,.08)}
 .page:not(.page--dark):not(.page--wood):not(.cover):not(.manif) .stats strong{color:var(--encre)}
 .page:not(.page--dark):not(.page--wood):not(.cover):not(.manif) .checks li,.page:not(.page--dark):not(.page--wood):not(.cover):not(.manif) .lotbox li{padding-left:8mm}
 .page:not(.page--dark):not(.page--wood):not(.cover):not(.manif) .checks li::before,.page:not(.page--dark):not(.page--wood):not(.cover):not(.manif) .lotbox li::before{content:'';width:4mm;height:1px;top:.62em;background:var(--miel)}
-.page:not(.page--dark):not(.page--wood):not(.cover):not(.manif) .h3{color:var(--encre);display:flex;align-items:center;gap:3mm}
-.page:not(.page--dark):not(.page--wood):not(.cover):not(.manif) .h3::before{content:'';width:4mm;height:1px;flex:none;background:var(--miel)}
-.page:not(.page--dark):not(.page--wood):not(.cover):not(.manif) .photo{box-shadow:none}
+.h3{display:flex;align-items:center;gap:3mm}
+
+.page:not(.page--dark):not(.page--wood):not(.cover):not(.manif) .photo:not(.bleed){box-shadow:0 7mm 16mm -8mm rgba(21,18,13,.55)}
 .page:not(.page--dark):not(.page--wood):not(.cover):not(.manif) .mat div{border-top:1px solid var(--encre);background:none;padding:3mm 0 0}
 .page:not(.page--dark):not(.page--wood):not(.cover):not(.manif) .specs>div{background:none;border-left:1px solid var(--ligne);padding:1mm 0 1mm 3.5mm}
 .page:not(.page--dark):not(.page--wood):not(.cover):not(.manif) th{color:var(--miel);border-bottom-color:var(--encre)}
@@ -219,6 +250,57 @@ tr.star td{background:rgba(148,101,38,.08)}
 .page:not(.page--dark):not(.page--wood):not(.cover):not(.manif) .extra{background:var(--givre);color:var(--glacier)}
 .page:not(.page--dark):not(.page--wood):not(.cover):not(.manif) .num{color:var(--glacier2)}
 .page:not(.page--dark):not(.page--wood):not(.cover):not(.manif) .page-num::before{background:var(--glacier2)}
+/* ---------------------------------------------------------------------------
+   HABILLAGE MONTAGNARD : en-tete courant, dessins au trait, touches de couleur.
+   Le bronze reste l'accent de marque. Le vert sapin et le bleu glacier
+   n'interviennent qu'en pointe, sur les marqueurs de saison et les dessins :
+   deux couleurs de plus, jamais deux couleurs en plus sur la meme ligne.
+   --------------------------------------------------------------------------- */
+.page:not(.cover):not(.manif){padding-top:26mm}
+.rh{position:absolute;top:11mm;left:18mm;right:18mm;display:flex;align-items:center;gap:4mm;font-size:6.4pt;letter-spacing:.3em;text-transform:uppercase;color:var(--gris);z-index:3}
+.rh b{font-weight:400;color:var(--miel);white-space:nowrap}
+.rh i{flex:1;height:1px;background:var(--ligne);display:block}
+.rh span{white-space:nowrap}
+.rh .g{width:10mm;height:5mm;color:var(--miel);flex:none;stroke-width:1.2}
+.page--dark .rh,.page--wood .rh{color:rgba(246,242,234,.58)}
+.page--dark .rh i,.page--wood .rh i{background:rgba(246,242,234,.24)}
+/* Dessins au trait */
+.g{display:inline-block;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round;vertical-align:middle}
+.g .f{fill:currentColor;stroke:none}
+.deco-crete{position:absolute;left:0;right:0;bottom:0;width:100%;height:30mm;color:var(--ambre);opacity:.14;z-index:0;pointer-events:none;fill:currentColor;stroke:none}
+.has-deco{z-index:0}
+.has-deco>*{position:relative;z-index:1}
+.has-deco>.deco-crete{position:absolute;z-index:0}
+.has-deco>.rh{position:absolute}
+.cover__pill .g{width:4.2mm;height:4.2mm;color:var(--ambre);stroke-width:1.6}
+.gbig{width:28mm;height:14mm;color:var(--miel);display:block;margin:0 auto 7mm;stroke-width:1}
+.feat__t .quote{margin:0}
+/* Citation en marge */
+.quote{position:relative;padding-left:9mm;margin:7mm 0}
+.quote::before{content:'';position:absolute;left:0;top:1.5mm;bottom:1.5mm;width:.8mm;background:var(--miel)}
+.quote p{font-family:var(--serif);font-size:18pt;line-height:1.24;font-weight:400;color:var(--encre)}
+.quote span{display:block;margin-top:3mm;font-size:6.6pt;letter-spacing:.28em;text-transform:uppercase;color:var(--miel)}
+.page--dark .quote p,.page--wood .quote p{color:var(--neige)}
+/* Photo d'un cote, texte de l'autre */
+.feat{display:grid;grid-template-columns:1.2fr .8fr;gap:9mm;align-items:center;margin:7mm 0}
+.feat--rev{grid-template-columns:.8fr 1.2fr}
+.feat+.feat{margin-top:3mm}
+.feat--rev .feat__t{order:-1}
+.feat__t .h3{margin-bottom:2.5mm}
+.feat__t .body{margin-bottom:0}
+/* Les deux saisons, en couleur */
+.sais{display:grid;grid-template-columns:1fr 1fr;gap:7mm;margin-top:6mm}
+.sais__c{border-top:.7mm solid;padding-top:4mm}
+.sais__c .g{width:8mm;height:8mm;display:block;margin-bottom:3mm;stroke-width:1.3}
+.sais__c strong{display:block;font-family:var(--serif);font-size:16pt;font-weight:500;margin-bottom:1.5mm}
+.sais__c p{font-size:9pt;color:var(--gris);margin:0}
+.sais__h{border-color:var(--glace)}.sais__h .g{color:var(--glace)}
+.sais__e{border-color:var(--sapin)}.sais__e .g{color:var(--sapin)}
+.page--dark .sais__c p,.page--wood .sais__c p{color:rgba(246,242,234,.74)}
+.page--dark .sais__h{border-color:var(--glace-l)}.page--dark .sais__h .g{color:var(--glace-l)}
+.page--dark .sais__e{border-color:var(--sapin-l)}.page--dark .sais__e .g{color:var(--sapin-l)}
+/* Puce dessinee devant les intertitres */
+.h3 .g{width:5mm;height:5mm;flex:none;color:var(--miel);stroke-width:1.5}
 /* Navigation */
 .nav-bar{position:fixed;bottom:1.25rem;left:50%;transform:translateX(-50%);background:rgba(8,12,19,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:.45rem .6rem;border-radius:100px;display:flex;align-items:center;gap:.35rem;z-index:1000;box-shadow:0 14px 40px rgba(0,0,0,.4)}
 .nav-btn{width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:transparent;border:0;color:#F6F2EA;cursor:pointer;border-radius:50%}
@@ -234,17 +316,18 @@ tr.star td{background:rgba(148,101,38,.08)}
 .lang a{color:#F6F2EA;text-decoration:none;padding:.2rem .45rem;opacity:.55}
 .lang a.is-active{opacity:1;color:var(--ambre)}
 /* Pages A4 : la dernière photo remplit l'espace libre jusqu'au pied de page */
-@media (min-width:907px){
+@media screen and (min-width:907px){
   .page.is-active:not(.cover){display:flex;flex-direction:column;padding-bottom:24mm}
   .page>*{flex-shrink:0}
   .page>.photo.grow,.page>.cols.grow{flex:1 1 0;min-height:30mm;height:auto!important}
   .page>.cols.grow>.photo{height:100%!important}
+  .page>.final{flex:1 1 auto;height:auto}
   .manif.is-active .manif__img{flex:1 1 0;height:auto;min-height:150mm}
   .manif.is-active{padding-bottom:26mm}
 }
 /* Responsive : sous la largeur A4, les pages s'empilent */
-@media (max-width:906px){
-  body{padding:0 0 6rem;font-size:10pt}
+@media screen and (max-width:906px){
+  body{padding:0 0 6rem;font-size:11pt}
   .page{width:100%;height:auto;min-height:0;padding:12mm 7mm 26mm;margin:0 0 .75rem;transform:none}
   .cover{min-height:92vh;padding:0}
   .cover__c{min-height:92vh;padding:16mm 7mm 10mm}
@@ -253,8 +336,26 @@ tr.star td{background:rgba(148,101,38,.08)}
   .manif__img{height:62vw}
   .manif__c{padding:2mm 7mm 0}
   .cover__meta{flex-direction:column;align-items:flex-start}
-  .cover h1{font-size:40pt}
-  .h2{font-size:22pt}
+  .cover h1{font-size:38pt;line-height:.96}
+  .h2{font-size:25pt;line-height:1.02;margin-bottom:4mm}
+  .eyebrow{font-size:7.4pt;letter-spacing:.24em}
+  .cover__pill{font-size:7.4pt;letter-spacing:.12em;padding:1.8mm 4mm}
+  .cover__sub{font-size:11pt}
+  .h3{font-size:17pt}
+  .checks li{font-size:10.5pt;margin-bottom:3.5mm}
+  .cap{font-size:7pt;letter-spacing:.12em;padding:1.6mm 3mm}
+  .quote{padding-left:6mm;margin:5mm 0}
+  .quote p{font-size:16pt}
+  .feat,.sais{grid-template-columns:1fr;gap:5mm}
+  .feat--rev .feat__t{order:0}
+  .sais{grid-template-columns:1fr 1fr;gap:4mm}
+  .sais__c p{font-size:9.5pt}
+  .rh{top:5mm;left:6mm;right:6mm;font-size:6.2pt;letter-spacing:.18em}
+  .rh .g{width:8mm;height:4mm}
+  .page:not(.cover):not(.manif){padding-top:16mm}
+  .mstats strong{font-size:22pt}
+  .big{font-size:38pt}
+  .note{font-size:8pt}
   .cols,.ba2,.seasons2,.pts{grid-template-columns:1fr}
   .stats{grid-template-columns:repeat(2,1fr)}
   .mat,.specs{grid-template-columns:repeat(2,1fr)}
@@ -269,29 +370,42 @@ tr.star td{background:rgba(148,101,38,.08)}
   .brand-foot,.page-num{display:none}
   .nav-dots{display:none}
 }
-/* Mobile : chaque page tient entière dans l'écran, sans défilement */
-@media (max-width:906px){
-  body{padding:0;overflow:hidden}
-  .brochure{height:var(--avail,100svh);overflow:hidden}
-  .page.is-active{display:flex;flex-direction:column;width:var(--mw,100vw);height:var(--mh,100svh);min-height:0;margin:0;padding:10mm 6mm 15mm;transform:scale(var(--mz,1));transform-origin:top left}
-  .page.is-active>*{flex-shrink:0}
-  .cover.is-active,.manif.is-active{padding:0}
-  .cover,.cover__c{min-height:0}
-  .cover__c{height:100%;padding:14mm 7mm 9mm}
-  .page>.photo,.page>.plan,.manif__img{flex:1 1 0!important;min-height:60px;height:auto!important}
-  .page>.cols:has(>.photo){grid-template-columns:1fr 1fr;flex:1 1 0!important;min-height:60px}
-  .page>.cols>.photo{height:100%!important;min-height:0}
-  .ba2,.seasons2{grid-template-columns:1fr 1fr}
-  .ba2 .photo,.seasons2 .photo{height:28vw!important}
-  .final{min-height:0;height:auto;flex:1 1 auto}
+/* MOBILE.
+   Le modele precedent voulait qu'une page tienne entiere dans l'ecran. Il
+   demandait un facteur d'echelle calcule en JavaScript, qui n'a jamais ete
+   ecrit : les pages etaient simplement coupees en bas. On garde donc la
+   pagination — une page a la fois — mais la page defile si elle depasse,
+   et le texte garde sa taille de lecture. */
+@media screen and (max-width:906px){
+  body{padding:0 0 5.5rem;overflow:visible}
+  .brochure{height:auto;overflow:visible}
+  .page{display:none}
+  .page.is-active{display:block;width:100%;height:auto;min-height:0;margin:0;
+                  padding:16mm 6mm 12mm;transform:none}
+  .cover.is-active{padding:0;min-height:100svh}
+  .manif.is-active{padding:0 0 10mm}
+  .cover__c{height:auto;min-height:100svh;padding:14mm 7mm 10mm}
+  .photo{height:58vw!important}
+  .cols>.photo,.ba2 .photo,.seasons2 .photo,.feat .photo{height:44vw!important}
+  .manif__img{height:78vw!important}
+  .plan{height:auto!important;padding:2mm;display:block}
+  .plan img{max-height:none;width:100%;height:auto}
+  .bleed{margin-left:-6mm;margin-right:-6mm;width:calc(100% + 12mm)}
+  .bleed .cap{left:6mm}
+  /* Les chiffres passent en lignes : trois colonnes a cette largeur cassent
+     « 2 400 000 € » en deux. */
+  .stats{grid-template-columns:1fr!important;grid-auto-flow:row!important;gap:0!important;margin:6mm 0 7mm}
+  .stats div{display:flex;justify-content:space-between;align-items:baseline;gap:5mm;padding:3mm 0 3mm!important;border-top:1px solid var(--ligne)}
+  .stats strong{font-size:20pt;white-space:nowrap}
+  .stats span{margin-top:0;text-align:right;font-size:6.8pt;letter-spacing:.1em}
+  .mstats{grid-template-columns:repeat(3,1fr)}
+  .mstats strong{font-size:19pt}
+  .cover h1{font-size:36pt;margin-top:1mm}
+  .cover__pill{white-space:nowrap;font-size:6.6pt;letter-spacing:.08em;margin-bottom:7mm}
+  .cover__sub{margin-top:5mm}
+  .final{min-height:0;height:auto}
+  .final__legal{position:static;margin-top:8mm}
   .page-contact{bottom:4mm}
-  .page.is-active:not(.cover):not(.manif){padding-top:12mm}
-  .page:not(.cover):not(.manif)::after{display:none}
-  .stats{grid-template-columns:repeat(3,1fr)!important;gap:2mm!important}
-  .stats div{padding:3.5mm 2.5mm!important}
-  .stats strong{font-size:18pt}
-  .stats span{font-size:6.5pt;letter-spacing:.08em}
-  .stats div::after{display:none}
   .lang{top:auto;bottom:calc(1.25rem + 14px);right:.4rem;padding:.3rem .35rem;font-size:.62rem}
   .nav-bar{left:calc(50% - 30px)}
 }
@@ -305,13 +419,47 @@ tr.star td{background:rgba(148,101,38,.08)}
 @media print{
   html,body{background:#fff;padding:0;margin:0}
   .brochure{max-width:none}
-  .page{display:block!important;box-shadow:none;margin:0;transform:none;
-        width:210mm;height:297mm;break-after:page;page-break-after:always;
+  .page{display:flex!important;flex-direction:column;box-shadow:none;margin:0;transform:none;
+        width:210mm;height:297mm;padding-bottom:24mm;break-after:page;page-break-after:always;
         break-inside:avoid;page-break-inside:avoid}
+  .page.cover{display:block!important;padding:0}
+  .page.manif{padding:0 0 26mm}
+  .page.manif .manif__img{flex:1 1 0;height:auto;min-height:150mm}
+  .page>*{flex-shrink:0}
+  .page>.photo.grow,.page>.cols.grow{flex:1 1 0;min-height:30mm;height:auto!important}
+  .page>.cols.grow>.photo{height:100%!important}
+  .page>.final{flex:1 1 auto;height:auto}
   .page:last-child{break-after:auto;page-break-after:auto}
   .nav-bar,.lang{display:none}
 }
 """
+# Les dessins de la brochure. Trace a la main, en coordonnees, plutot qu'en
+# image : ils suivent la couleur du texte qui les porte, restent nets a
+# l'impression, et ne pesent rien.
+SPRITE = """<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true"><defs>
+<symbol id="g-sommet" viewBox="0 0 48 24"><path d="M0 23 H48" /><path d="M4 23 L16 4 L25 16 L30 10 L42 23" /><path class="f" d="M11.8 13.5 L16 4 L20.6 11.2 L18.5 9.8 L16.2 11.6 L13.9 10.3 Z" /></symbol>
+<symbol id="g-chalet" viewBox="0 0 24 24"><path d="M1.5 11.5 L12 3 L22.5 11.5" /><path d="M4.5 10 V20.5 H19.5 V10" /><path d="M9.8 20.5 V15.2 H14.2 V20.5" /><path d="M4.5 14.4 H19.5" /></symbol>
+<symbol id="g-flocon" viewBox="0 0 24 24"><path d="M12 2 V22 M3.34 7 L20.66 17 M3.34 17 L20.66 7" /><path d="M12 6.2 L9.4 3.6 M12 6.2 L14.6 3.6 M12 17.8 L9.4 20.4 M12 17.8 L14.6 20.4" /><path d="M7.1 9.1 L3.6 9.1 M7.1 9.1 L5.3 6 M16.9 14.9 L20.4 14.9 M16.9 14.9 L18.7 18" /><path d="M7.1 14.9 L5.3 18 M7.1 14.9 L3.6 14.9 M16.9 9.1 L18.7 6 M16.9 9.1 L20.4 9.1" /></symbol>
+<symbol id="g-sapin" viewBox="0 0 24 24"><path d="M12 2 L7.5 9 H10 L6 15 H9 L4.5 21 H19.5 L15 15 H18 L14 9 H16.5 Z" /><path d="M12 21 V23" /></symbol>
+<symbol id="g-crete" viewBox="0 0 400 70" preserveAspectRatio="none"><path opacity=".5" d="M0 70 V41 L26 23 L45 33 L68 13 L88 27 L113 9 L133 25 L159 5 L181 23 L207 11 L229 29 L253 17 L277 33 L301 15 L325 31 L349 19 L373 33 L400 21 V70 Z" /><path d="M0 70 V53 L22 39 L41 48 L63 31 L85 45 L107 30 L131 47 L155 28 L177 43 L201 33 L225 47 L249 37 L273 49 L297 35 L321 48 L345 39 L371 51 L400 41 V70 Z" /></symbol>
+</defs></svg>"""
+
+
+def g(nom, cls="", style=""):
+    c = (" " + cls) if cls else ""
+    st = f' style="{style}"' if style else ""
+    return f'<svg class="g{c}"{st} aria-hidden="true"><use href="#{nom}" /></svg>'
+
+
+def rh(section):
+    """En-tete courant : la marque a gauche, la section a droite."""
+    return (f'<div class="rh">{g("g-sommet")}<b>Chalet 6511</b><i></i>'
+            f'<span>{section}</span></div>')
+
+
+CRETE = '<svg class="deco-crete" viewBox="0 0 400 70" preserveAspectRatio="none" aria-hidden="true"><use href="#g-crete" /></svg>'
+
+
 def img(name, w, alt=""):
     return f'<img src="/assets/img/{name}-{w}.jpg" alt="{alt}" loading="lazy" decoding="async" />'
 
@@ -342,20 +490,20 @@ def build():
         pages.append(
             f'<section class="page{(" " + cls) if cls else ""}{active}" data-page="{num[0]}">\n{body}\n{f}\n</section>')
 
-    # 01 — Couverture
-    page(f'''{img("norma-baie-neige", 1400)}
+    # 01 — Couverture : la vue aerienne du hameau, demandee par le client.
+    page(f'''{img("lieu-aerien-hameau", 1400)}
 <div class="cover__c">
   <div class="cover__brand"><img src="/assets/brand/prodigio-blanc.png" alt="Prodigio" /><small>Immobilier d'exception</small></div>
   <div class="cover__title">
-    <div class="cover__pill"><i></i>Les Deux Alpes · Alpe de Venosc · 1 650 m</div>
+    <div class="cover__pill">{g("g-chalet")}Les Deux Alpes · Alpe de Venosc · 1 650 m</div>
     <h1>Chalet 6511<em>aux Deux Alpes</em></h1>
     <p class="cover__sub">433 m² sur un terrain plat de 1 500 m², vue à 180° sur la Muzelle, sans aucun vis-à-vis. Un chalet, deux parties indépendantes.</p>
     <div class="cover__meta"><span>Dossier confidentiel · Document non contractuel</span></div>
   </div>
 </div>''', "cover", foot=False)
 
-    # 02 — Manifeste
-    page(f'''<div class="manif__img">{img("norma-vue-balcon", 1400)}</div>
+    # 02 — Manifeste. La baie ouverte sur la Muzelle enneigee ouvre le dossier.
+    page(f'''<div class="manif__img">{img("norma-baie-neige", 1400)}</div>
 <div class="manif__c">
   <div class="eyebrow">Ce qu'on achète ici</div>
   <h2 class="h2">Une vue que personne <em>ne pourra jamais boucher.</em></h2>
@@ -364,15 +512,16 @@ def build():
 </div>''', "page--dark manif")
 
     # 03 — Les trois prix
-    page(f'''<div class="eyebrow">Le mandat</div>
+    page(f'''{rh("I · Le mandat")}
+<div class="eyebrow">Le mandat</div>
 <h2 class="h2">Un chalet, deux parties, <em>trois façons de l'acheter.</em></h2><div class="rule"></div>
-<p class="body" style="max-width:150mm">Norma et Gilda ne sont pas deux ailes d'une même maison. Deux entrées, deux cuisines équipées, deux salons avec cheminée, deux garages fermés. Dix mètres les séparent. On achète l'une, l'autre, ou les deux.</p>
+<p class="body" style="max-width:152mm">Norma et Gilda ne sont pas deux ailes d'une même maison. Deux entrées, deux cuisines équipées, deux salons avec cheminée, deux garages fermés. Dix mètres les séparent. On achète l'une, l'autre, ou les deux.</p>
 <div class="stats" style="margin-top:6mm">
   <div><strong>{NORMA}</strong><span>Norma · 271 m² · 4 niveaux</span></div>
   <div><strong>{GILDA}</strong><span>Gilda · 163 m² · 3 niveaux</span></div>
   <div><strong>{TOTAL}</strong><span>L'ensemble · 433 m²</span></div>
 </div>
-<div class="h3" style="margin-top:7mm">Communs aux deux parties</div>
+<div class="h3">{g("g-chalet")}Communs aux deux parties</div>
 <ul class="checks">
   <li>Cheminées en pierre et fer forgé, dessinées pour ces pièces</li>
   <li>Cages d'escalier en fer forgé, forgées sur mesure</li>
@@ -380,21 +529,24 @@ def build():
   <li>Deux garages couverts fermés et six places extérieures, derrière un portail</li>
   <li>Architecte : atelier Daniel Damian, Lyon · Charpente : les Chalets Verney, Oisans</li>
 </ul>
-<div class="photo" style="height:70mm;margin-top:6mm">{img("gilda-cuisine", 1400)}<span class="cap">La cuisine de Gilda. Celle de Norma est à dix mètres, dans l'autre partie.</span></div>
+<div class="photo grow" style="margin-top:6mm">{img("gilda-cuisine", 1400)}<span class="cap">La cuisine de Gilda · celle de Norma est à dix mètres</span></div>
 <p class="note" style="margin-top:3mm">Honoraires à la charge du vendeur. Frais de notaire classiques. DPE classe D : aucun blocage de mise en location avant l'échéance de 2034.</p>''')
 
     # 04 — Le lieu
-    page(f'''<div class="eyebrow">L'emplacement</div>
+    page(f'''{rh("II · Le lieu")}
+<div class="eyebrow">L'emplacement</div>
 <h2 class="h2">Alpe de Venosc, <em>en bout de station.</em></h2><div class="rule"></div>
-<div class="cols"><p class="body">Le premier hameau de la vallée, d'anciens pâturages où subsistent de vieilles bâtisses en pierre. La chapelle Saint-Claude est à trois cents mètres. C'est le secteur le plus recherché des Deux Alpes, et le chalet y occupe une position dominante.</p><p class="body">Tout se fait à pied : la télécabine du Diable à trois cents mètres, le centre à trois cents mètres, le Jandri 3S à quatre cent cinquante. L'avenue de la Muzelle est un axe plat de deux kilomètres, avec plus de soixante-dix commerces et restaurants.</p></div>
-<div class="photo" style="height:92mm;margin-top:4mm">{img("lieu-aerien-chalet", 1400)}</div>
-<div class="cols" style="margin-top:4mm">
-  <div class="photo" style="height:56mm">{img("lieu-aerien-station", 828)}<span class="cap">La station depuis le secteur</span></div>
-  <div class="photo" style="height:56mm">{img("lieu-la-muzelle", 828)}<span class="cap">Le massif de la Muzelle, en face</span></div>
+<div class="cols"><p class="body">Le chalet occupe une position dominante dans le secteur le plus recherché des Deux Alpes. La chapelle Saint-Claude est à trois cents mètres.</p><p class="body">Tout se fait à pied : la télécabine du Diable à trois cents mètres, le centre à trois cents mètres, le Jandri 3S à quatre cent cinquante. L'avenue de la Muzelle est un axe plat de deux kilomètres, avec plus de soixante-dix commerces et restaurants.</p></div>
+<div class="photo bleed" style="height:94mm;margin-top:5mm">{img("lieu-aerien-chalet", 1400)}<span class="cap">Le hameau, en position dominante</span></div>
+<div class="quote" style="margin-top:6mm"><p>Le premier hameau de la vallée, d'anciens pâturages où subsistent de vieilles bâtisses en pierre.</p><span>Alpe de Venosc · 1 650 m</span></div>
+<div class="cols grow" style="margin-top:5mm">
+  <div class="photo">{img("lieu-aerien-station", 828)}<span class="cap">La station depuis le secteur</span></div>
+  <div class="photo">{img("lieu-la-muzelle", 828)}<span class="cap">Le massif de la Muzelle, en face</span></div>
 </div>''')
 
     # 05 — La station
-    page(f'''<div class="eyebrow">La station</div>
+    page(f'''{CRETE}{rh("II · Le lieu")}
+<div class="eyebrow">La station</div>
 <h2 class="h2">Une station <em>qui investit.</em></h2><div class="rule"></div>
 <div class="stats">
   <div><strong>3 600 m</strong><span>le glacier, point culminant du domaine</span></div>
@@ -402,19 +554,22 @@ def build():
   <div><strong>148 M€</strong><span>investis dans le seul Jandri 3S</span></div>
   <div><strong>7 mois</strong><span>de ski, du 28 novembre au 4 juillet</span></div>
 </div>
-<div class="cols" style="margin-top:6mm">
+<div class="cols">
   <p class="body">Le domaine monte à trois mille six cents mètres sur glacier, quand la plupart des stations plafonnent bien plus bas. C'est l'argument de l'enneigement, et il vaut de plus en plus cher à mesure que les hivers deviennent incertains.</p>
   <p class="body">Le téléphérique Jandri 3S, en service depuis le 30 novembre 2024, relie 1 650 m à 3 200 m en dix-sept minutes contre quarante auparavant, avec un débit porté de 1 700 à 3 000 personnes par heure.</p>
 </div>
-<div class="h3" style="margin-top:6mm">Deux saisons, pas une</div>
-<p class="body">Bike park, sentiers aux portes du Parc des Écrins, ski d'été sur le glacier. On skie encore début juillet quand les autres stations sont fermées depuis deux mois. C'est ce qui explique que le chalet travaille l'hiver comme l'été.</p>
-<div class="photo" style="height:60mm;margin-top:6mm">{img("lieu-carte", 1400)}<span class="cap">Le domaine, entre l'Oisans et le parc des Écrins</span></div>''', "page--dark")
+<div class="sais">
+  <div class="sais__c sais__h">{g("g-flocon")}<strong>L'hiver</strong><p>De fin novembre à début juillet, sur un domaine qui monte au glacier. On skie encore début juillet quand les autres stations sont fermées depuis deux mois.</p></div>
+  <div class="sais__c sais__e">{g("g-sapin")}<strong>L'été</strong><p>Bike park, sentiers aux portes du Parc des Écrins, ski d'été sur le glacier. C'est ce qui explique que le chalet travaille l'hiver comme l'été.</p></div>
+</div>
+<div class="photo plan grow" style="margin-top:6mm">{img("lieu-carte", 1400)}<span class="cap">Le domaine, entre l'Oisans et le parc des Écrins</span></div>''', "page--dark has-deco")
 
     # 06 — Norma, ouverture
-    page(f'''<div class="lot-head"><div><div class="eyebrow">La partie principale</div><h2 class="h2">Norma</h2></div><div class="price">{NORMA}</div></div><div class="rule"></div>
-<p class="body" style="max-width:150mm">Deux cent soixante et onze mètres carrés sur quatre niveaux. Une pièce de vie de soixante-huit mètres carrés d'un seul tenant, charpente ouverte au-dessus de la table, et la baie plein sud sur le massif.</p>
-<div class="photo bleed" style="height:152mm;margin-top:8mm">{img("norma-piece-de-vie", 1400)}<span class="cap">La pièce de vie, 68 m² d'un seul tenant</span></div>
-<ul class="checks" style="margin-top:5mm">
+    page(f'''{rh("III · Norma")}
+<div class="lot-head"><div><div class="eyebrow">La partie principale</div><h2 class="h2">Norma</h2></div><div class="price"><strong>{NORMA}</strong><span>271 m² · quatre niveaux</span></div></div>
+<p class="body" style="max-width:152mm">Deux cent soixante et onze mètres carrés sur quatre niveaux. Une pièce de vie de soixante-huit mètres carrés d'un seul tenant, charpente ouverte au-dessus de la table, et la baie plein sud sur le massif.</p>
+<div class="photo bleed grow" style="margin-top:7mm">{img("norma-piece-de-vie", 1400)}<span class="cap">La pièce de vie, 68 m² d'un seul tenant</span></div>
+<ul class="checks" style="margin-top:6mm">
   <li>Quatre chambres et un coin nuit, dont une suite avec hammam</li>
   <li>Salle de sport de 8,43 × 4,17 m avec espace de projection, et cave à vin</li>
   <li>Deux grandes terrasses, dont celle du salon-cuisine</li>
@@ -422,49 +577,60 @@ def build():
 </ul>''')
 
     # 07 — Norma, le salon
-    page(f'''<div class="eyebrow">Norma · le séjour</div>
+    page(f'''{rh("III · Norma")}
+<div class="eyebrow">Norma · le séjour</div>
 <h2 class="h2">La cheminée n'a pas été achetée, <em>elle a été dessinée.</em></h2><div class="rule"></div>
-<div class="photo bleed" style="height:118mm;margin-top:3mm">{img("norma-salon", 1400)}<span class="cap">Le salon, cheminée centrale</span></div>
-<div class="cols" style="margin-top:4mm">
-  <div class="photo" style="height:62mm">{img("norma-salle-a-manger", 828)}<span class="cap">La table, face à la vue</span></div>
-  <div class="photo" style="height:62mm">{img("norma-cuisine", 828)}<span class="cap">La cuisine, ouverte sur le séjour</span></div>
-</div>
-<p class="body" style="margin-top:4mm">La cuisine est dedans, pas à côté : on cuisine sans tourner le dos à la montagne.</p>''')
-
-    # 08 — Norma, l'escalier
-    page(f'''<div class="eyebrow">Norma · la circulation</div>
-<h2 class="h2">Forgé pièce par pièce, <em>pour ce chalet.</em></h2><div class="rule"></div>
-<div class="cols">
-  <div class="photo" style="height:145mm">{img("norma-escalier", 828)}<span class="cap">L'escalier en fer forgé</span></div>
-  <div class="photo" style="height:145mm">{img("norma-mezzanine", 828)}<span class="cap">La mezzanine</span></div>
-</div>
-<p class="body" style="margin-top:5mm">Les cages d'escalier ont été forgées sur mesure. Ce n'est pas du catalogue, et c'est le genre de détail qui ne se refait pas.</p>
-<p class="body">Le même parti pris court dans tout le chalet : le fer forgé des escaliers répond à celui des cheminées, dessiné pour ces pièces et pour aucune autre.</p>''', "page--dark")
-
-    # 09 — Norma, les chambres
-    page(f'''<div class="eyebrow">Norma · la nuit</div>
-<h2 class="h2">La même vue, <em>allongé.</em></h2><div class="rule"></div>
-<div class="photo" style="height:98mm">{img("norma-chambre-charpente", 1400)}<span class="cap">Chambre sous charpente, accès direct au balcon</span></div>
-<div class="cols" style="margin-top:4mm">
-  <div class="photo" style="height:64mm">{img("norma-salle-de-bain", 828)}<span class="cap">Salle de bain en ardoise</span></div>
-  <div class="photo" style="height:64mm">{img("norma-salle-d-eau", 828)}<span class="cap">Salle d'eau, double vasque</span></div>
+<div class="photo bleed" style="height:106mm;margin-top:3mm">{img("norma-salon", 1400)}<span class="cap">Le salon, cheminée centrale</span></div>
+<div class="quote" style="margin-top:6mm"><p>La cuisine est dedans, pas à côté : on cuisine sans tourner le dos à la montagne.</p><span>Norma · le séjour</span></div>
+<div class="cols grow" style="margin-top:5mm">
+  <div class="photo">{img("norma-salle-a-manger", 828)}<span class="cap">La table, face à la vue</span></div>
+  <div class="photo">{img("norma-cuisine", 828)}<span class="cap">La cuisine, ouverte sur le séjour</span></div>
 </div>''')
 
-    # 10 — Norma, le bas et la terrasse
-    page(f'''<div class="eyebrow">Norma · les niveaux bas</div>
-<h2 class="h2">Un étage entier <em>pour autre chose.</em></h2><div class="rule"></div>
-<div class="cols">
-  <div class="photo" style="height:66mm">{img("norma-salle-de-sport", 828)}<span class="cap">La salle de sport, 8,43 × 4,17 m</span></div>
-  <div class="photo" style="height:66mm">{img("norma-coin-montagne", 828)}<span class="cap">Le coin montagne, pour les enfants</span></div>
+    # 08 — Norma, l'escalier
+    page(f'''{rh("III · Norma")}
+<div class="eyebrow">Norma · la circulation</div>
+<h2 class="h2">Forgé pièce par pièce, <em>pour ce chalet.</em></h2><div class="rule"></div>
+<div class="cols grow">
+  <div class="photo">{img("norma-escalier", 828)}<span class="cap">L'escalier en fer forgé</span></div>
+  <div class="photo">{img("norma-mezzanine", 828)}<span class="cap">La mezzanine</span></div>
 </div>
-<p class="body" style="margin-top:4mm">Au dernier niveau : une salle de sport avec de quoi projeter un film sur le mur, un coin montagne avec sa propre salle d'eau, et la cave à vin.</p>
-<div class="photo" style="height:88mm;margin-top:4mm">{img("norma-terrasse", 1400)}<span class="cap">La terrasse, pleine largeur, face au massif</span></div>''')
+<div class="cols" style="margin-top:6mm">
+  <p class="body">Les cages d'escalier ont été forgées sur mesure. Ce n'est pas du catalogue, et c'est le genre de détail qui ne se refait pas.</p>
+  <p class="body">Le même parti pris court dans tout le chalet : le fer forgé des escaliers répond à celui des cheminées, dessiné pour ces pièces et pour aucune autre.</p>
+</div>''', "page--dark")
+
+    # 09 — Norma, les chambres
+    page(f'''{rh("III · Norma")}
+<div class="eyebrow">Norma · la nuit</div>
+<h2 class="h2">La même vue, <em>allongé.</em></h2><div class="rule"></div>
+<div class="photo" style="height:100mm">{img("norma-chambre-charpente", 1400)}<span class="cap">Chambre sous charpente, accès direct au balcon</span></div>
+<div class="quote" style="margin-top:6mm"><p>Quatre chambres et un coin nuit, dont une suite avec hammam.</p><span>Norma · la nuit</span></div>
+<div class="cols grow" style="margin-top:5mm">
+  <div class="photo">{img("norma-salle-de-bain", 828)}<span class="cap">Salle de bain en ardoise</span></div>
+  <div class="photo">{img("norma-salle-d-eau", 828)}<span class="cap">Salle d'eau, double vasque</span></div>
+</div>''')
+
+    # 10 — Norma, le bas et la terrasse. Photo a gauche, puis photo a droite.
+    page(f'''{rh("III · Norma")}
+<div class="eyebrow">Norma · les niveaux bas</div>
+<h2 class="h2">Un étage entier <em>pour autre chose.</em></h2><div class="rule"></div>
+<div class="feat">
+  <div class="photo" style="height:78mm">{img("norma-salle-de-sport", 828)}<span class="cap">La salle de sport, 8,43 × 4,17 m</span></div>
+  <div class="feat__t"><div class="h3">{g("g-chalet")}Un niveau à part</div><p class="body">Au dernier niveau : une salle de sport avec de quoi projeter un film sur le mur, un coin montagne avec sa propre salle d'eau, et la cave à vin.</p></div>
+</div>
+<div class="feat feat--rev">
+  <div class="feat__t"><div class="quote"><p>Le coin montagne a sa propre salle d'eau.</p><span>Pour les enfants</span></div></div>
+  <div class="photo" style="height:78mm">{img("norma-coin-montagne", 828)}<span class="cap">Le coin montagne</span></div>
+</div>
+<div class="photo grow" style="margin-top:4mm">{img("norma-terrasse", 1400)}<span class="cap">La terrasse, pleine largeur, face au massif</span></div>''')
 
     # 11 — Gilda, ouverture
-    page(f'''<div class="lot-head"><div><div class="eyebrow">La partie secondaire</div><h2 class="h2">Gilda</h2></div><div class="price">{GILDA}</div></div><div class="rule"></div>
-<p class="body" style="max-width:150mm">Cent soixante-trois mètres carrés sur trois niveaux, avec sa propre entrée. On y retrouve tout, en plus petit : sa cuisine équipée ouverte, son salon de 46,85 m² avec sa cheminée en pierre, et le jardin dans le prolongement du séjour — on sort sans descendre une marche.</p>
-<div class="photo bleed" style="height:146mm;margin-top:8mm">{img("gilda-salon", 1400)}<span class="cap">Le salon de Gilda, cheminée en pierre</span></div>
-<ul class="checks" style="margin-top:5mm">
+    page(f'''{rh("IV · Gilda")}
+<div class="lot-head"><div><div class="eyebrow">La partie secondaire</div><h2 class="h2">Gilda</h2></div><div class="price"><strong>{GILDA}</strong><span>163 m² · trois niveaux</span></div></div>
+<p class="body" style="max-width:152mm">Cent soixante-trois mètres carrés sur trois niveaux, avec sa propre entrée. On y retrouve tout, en plus petit : sa cuisine équipée ouverte, son salon de 46,85 m² avec sa cheminée en pierre, et le jardin dans le prolongement du séjour — on sort sans descendre une marche.</p>
+<div class="photo bleed grow" style="margin-top:7mm">{img("gilda-salon", 1400)}<span class="cap">Le salon de Gilda, cheminée en pierre</span></div>
+<ul class="checks" style="margin-top:6mm">
   <li>Quatre chambres et un dortoir à lits superposés</li>
   <li>Une suite parentale, deux salles de bain</li>
   <li>Réserve de 29,65 m² au sous-sol, garage fermé de 17 m²</li>
@@ -472,23 +638,26 @@ def build():
 </ul>''')
 
     # 12 — Gilda, la vie
-    page(f'''<div class="eyebrow">Gilda · la vie de famille</div>
+    page(f'''{rh("IV · Gilda")}
+<div class="eyebrow">Gilda · la vie de famille</div>
 <h2 class="h2">Les enfants <em>ont leur étage.</em></h2><div class="rule"></div>
-<div class="photo" style="height:96mm">{img("gilda-grande-table", 1400)}<span class="cap">La grande table, dans le prolongement du séjour</span></div>
-<div class="cols" style="margin-top:4mm">
-  <div class="photo" style="height:62mm">{img("gilda-chambre", 828)}<span class="cap">Chambre, exposition sud-est</span></div>
-  <div class="photo" style="height:62mm">{img("gilda-dortoir", 828)}<span class="cap">Le dortoir</span></div>
-</div>
-<p class="body" style="margin-top:4mm">C'est la partie qui a été pensée pour la location, et elle s'y prête : une table de douze, un dortoir, et le jardin de plain-pied.</p>''', "page--dark")
+<div class="photo bleed" style="height:98mm;margin-top:3mm">{img("gilda-grande-table", 1400)}<span class="cap">La grande table, dans le prolongement du séjour</span></div>
+<div class="quote" style="margin-top:6mm"><p>Une table de douze, un dortoir, et le jardin de plain-pied.</p><span>Gilda · pensée pour la location</span></div>
+<div class="cols grow" style="margin-top:5mm">
+  <div class="photo">{img("gilda-chambre", 828)}<span class="cap">Chambre, exposition sud-est</span></div>
+  <div class="photo">{img("gilda-dortoir", 828)}<span class="cap">Le dortoir</span></div>
+</div>''', "page--dark")
 
     # 13 — Les plans
-    page(f'''<div class="eyebrow">Les plans</div>
+    page(f'''{rh("V · Les plans")}
+<div class="eyebrow">Les plans</div>
 <h2 class="h2">Tous les niveaux, <em>relevés au Matterport.</em></h2><div class="rule"></div>
-<div class="cols">
-  <div class="photo plan" style="height:140mm">{img("plan-etage-1", 828)}<span class="cap">Un niveau de Norma</span></div>
-  <div class="photo plan" style="height:140mm">{img("plan-etage-2", 828)}<span class="cap">Un niveau de Gilda</span></div>
+<div class="cols" style="margin-top:2mm">
+  <div class="photo plan" style="height:120mm">{img("plan-etage-1", 828)}<span class="cap">Un niveau de Norma</span></div>
+  <div class="photo plan" style="height:120mm">{img("plan-etage-2", 828)}<span class="cap">Un niveau de Gilda</span></div>
 </div>
-<div class="h3" style="margin-top:6mm">Remis sur demande</div>
+<div class="quote" style="margin-top:7mm"><p>Chaque niveau a été relevé au Matterport : les volumes sont vérifiables avant la visite.</p><span>Les deux parties, niveau par niveau</span></div>
+<div class="h3" style="margin-top:7mm">{g("g-chalet")}Remis sur demande</div>
 <ul class="checks">
   <li>Les plans cotés de tous les niveaux, des deux parties</li>
   <li>Les plans de façades et le dossier de diagnostics complet</li>
@@ -497,36 +666,37 @@ def build():
 <p class="note" style="margin-top:4mm">Surfaces indicatives, les documents du notaire font foi.</p>''')
 
     # 14 — Le locatif
-    page(f'''<div class="eyebrow">Ce qu'il a rapporté</div>
+    page(f'''{rh("VI · Les chiffres")}
+<div class="eyebrow">Ce qu'il a rapporté</div>
 <h2 class="h2">173 719 € de recettes, <em>sur le dernier exercice.</em></h2><div class="rule"></div>
-<p class="body" style="max-width:150mm">Relevés de gestion Cimalpes, exercice du 1<sup>er</sup> octobre 2025 au 30 septembre 2026. Ce sont des chiffres réalisés, pas une projection.</p>
+<p class="body" style="max-width:152mm">Relevés de gestion Cimalpes, exercice du 1<sup>er</sup> octobre 2025 au 30 septembre 2026. Ce sont des chiffres réalisés, pas une projection.</p>
 <div class="sim" style="margin-top:5mm">
   <div><span>Norma — recettes</span><strong>98 065 €</strong></div>
   <div><span>Gilda — recettes</span><strong>75 654 €</strong></div>
   <div><span>Dépenses des deux parties</span><strong>87 317 €</strong></div>
   <div class="tot"><span>Net sur l'exercice</span><strong>86 402 €</strong></div>
 </div>
-<div class="h3" style="margin-top:6mm">Deux saisons, pas une</div>
-<div class="cols">
-  <p class="body">Ces recettes se font sur deux périodes. L'hiver, de fin novembre à début juillet, sur un domaine qui monte au glacier. L'été, sur le bike park et les sentiers aux portes des Écrins.</p>
-  <p class="body">C'est ce qui distingue le chalet d'un bien de station classique : il ne travaille pas quatre mois, il travaille sur deux saisons, et les relevés le montrent.</p>
+<div class="sais" style="margin-top:7mm">
+  <div class="sais__c sais__h">{g("g-flocon")}<strong>L'hiver</strong><p>De fin novembre à début juillet, sur un domaine qui monte au glacier.</p></div>
+  <div class="sais__c sais__e">{g("g-sapin")}<strong>L'été</strong><p>Le bike park et les sentiers aux portes des Écrins.</p></div>
 </div>
-<div class="h3" style="margin-top:6mm">Pleine propriété, liberté d'usage</div>
-<p class="body">Le bien est en pleine propriété, sans aucune obligation de mise en location. Vous l'occupez quand vous voulez, vous le louez si vous voulez, ou pas du tout. Le chalet travaille déjà, et une société de gestion s'en occupe sur place.</p>
-<p class="note" style="margin-top:4mm">Frais de notaire classiques. Le bien n'est pas neuf : il n'ouvre droit à aucun dispositif fiscal particulier.</p>''')
+<div class="quote" style="margin-top:6mm"><p>Pleine propriété, aucune obligation de mise en location.</p><span>Liberté d'usage · une gestion déjà en place</span></div>
+<div class="photo grow" style="margin-top:5mm">{img("norma-vue-balcon", 1400)}<span class="cap">La vue depuis le balcon</span></div>
+<p class="note" style="margin-top:3mm">Frais de notaire classiques. Le bien n'est pas neuf : il n'ouvre droit à aucun dispositif fiscal particulier.</p>''')
 
     # 15 — Final
-    page(f'''<div class="final">
+    page(f'''{CRETE}<div class="final">
+  {g("g-sommet", "gbig")}
   <div class="eyebrow">Pour aller plus loin</div>
   <h2 class="h2">Le dossier complet, <em>et une visite.</em></h2>
-  <p class="body" style="max-width:140mm;margin-top:3mm">Les plans détaillés des six niveaux, les diagnostics, les relevés de gestion locative et les surfaces exactes sont remis sur demande. La visite se fait sur place, ou à distance.</p>
+  <p class="body" style="max-width:140mm;margin-top:3mm">Les plans détaillés de tous les niveaux, les diagnostics, les relevés de gestion locative et les surfaces exactes sont remis sur demande. La visite se fait sur place, ou à distance.</p>
   <div class="stats" style="margin-top:7mm">
     <div><strong>{NORMA}</strong><span>Norma</span></div>
     <div><strong>{GILDA}</strong><span>Gilda</span></div>
     <div><strong>{TOTAL}</strong><span>L'ensemble</span></div>
   </div>
   <p class="final__legal" style="margin-top:9mm">Chalet réf. 6511, Alpe de Venosc, 38860 Les Deux Alpes. Mandat Cimalpes, commercialisation Prodigio. Document non contractuel, établi à partir des pièces du mandat. Les surfaces, diagnostics et plans cotés remis par le notaire font foi. Photographies Cimalpes.</p>
-</div>''', "page--dark", foot=False)
+</div>''', "page--dark has-deco", foot=False)
 
     nav = ('<nav class="nav-bar" aria-label="Pages du dossier">'
            '<button id="prec" class="nav-btn" aria-label="Page precedente">&#8249;</button>'
@@ -543,7 +713,7 @@ def build():
 <meta name="robots" content="noindex, nofollow" />
 <link rel="icon" href="/assets/favicon.svg" />
 <style>{CSS_BODY}</style></head>
-<body><div class="brochure">{"".join(pages)}</div>{nav}
+<body>{SPRITE}<div class="brochure">{"".join(pages)}</div>{nav}
 <script>{JS}</script></body></html>'''
 
 
