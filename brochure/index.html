@@ -105,10 +105,9 @@ tr.star td{background:rgba(148,101,38,.08)}
 .lot-head .price{text-align:right}
 .lot-head .price strong{display:block;font-family:var(--serif);font-weight:400;font-size:24pt;line-height:1}
 .lot-head .price span{font-size:7pt;letter-spacing:.2em;text-transform:uppercase;color:var(--gris)}
-.plan{background:#fff;border:1px solid var(--ligne);padding:3mm;height:150mm;display:flex;align-items:center;justify-content:center}
-.plan img{max-height:100%;width:auto;max-width:100%;object-fit:contain}
-.page--dark .plan,.page--wood .plan{background:var(--neige);border-color:rgba(246,242,234,.28)}
-.page--dark .photo:not(.bleed):not(.plan),.page--wood .photo:not(.bleed):not(.plan){box-shadow:0 7mm 18mm -8mm rgba(0,0,0,.9)}
+.plan{background:#fff;border:0;padding:0;display:block}
+.plan img{width:100%;height:100%;object-fit:contain}
+
 .specs{display:grid;grid-template-columns:repeat(4,1fr);gap:4mm;margin-top:5mm}
 .specs small{display:block;font-size:6.8pt;letter-spacing:.18em;text-transform:uppercase;color:var(--gris)}
 .specs strong{font-family:var(--serif);font-weight:500;font-size:12.5pt;line-height:1.2}
@@ -167,7 +166,7 @@ tr.star td{background:rgba(148,101,38,.08)}
 .page:not(.page--dark):not(.page--wood):not(.cover):not(.manif) .checks li::before,.page:not(.page--dark):not(.page--wood):not(.cover):not(.manif) .lotbox li::before{content:'';width:4mm;height:1px;top:.62em;background:var(--miel)}
 .h3{display:flex;align-items:center;gap:3mm}
 
-.page:not(.page--dark):not(.page--wood):not(.cover):not(.manif) .photo:not(.bleed){box-shadow:0 7mm 16mm -8mm rgba(21,18,13,.55)}
+.page:not(.page--dark):not(.page--wood):not(.cover):not(.manif) .photo:not(.bleed):not(.plan){box-shadow:0 1.2mm 3.2mm rgba(21,18,13,.14)}
 .page:not(.page--dark):not(.page--wood):not(.cover):not(.manif) .mat div{border-top:1px solid var(--encre);background:none;padding:3mm 0 0}
 .page:not(.page--dark):not(.page--wood):not(.cover):not(.manif) .specs>div{background:none;border-left:1px solid var(--ligne);padding:1mm 0 1mm 3.5mm}
 .page:not(.page--dark):not(.page--wood):not(.cover):not(.manif) th{color:var(--miel);border-bottom-color:var(--encre)}
@@ -176,7 +175,7 @@ tr.star td{background:rgba(148,101,38,.08)}
 .page:not(.page--dark):not(.page--wood):not(.cover):not(.manif) .sim .tot{background-color:var(--encre);background-image:none}
 .page:not(.page--dark):not(.page--wood):not(.cover):not(.manif) .seasons2 li{border-bottom-color:rgba(30,58,92,.14)}
 .page:not(.page--dark):not(.page--wood):not(.cover):not(.manif) .lot-head{border-bottom:2px solid transparent;border-image:linear-gradient(90deg,var(--glacier2),var(--ambre)) 1}
-.page:not(.page--dark):not(.page--wood):not(.cover):not(.manif) .plan{border-color:rgba(30,58,92,.16);box-shadow:0 6px 20px rgba(30,58,92,.08)}
+
 .page:not(.page--dark):not(.page--wood):not(.cover):not(.manif) .extra{background:var(--givre);color:var(--glacier)}
 .page:not(.page--dark):not(.page--wood):not(.cover):not(.manif) .num{color:var(--glacier2)}
 .page:not(.page--dark):not(.page--wood):not(.cover):not(.manif) .page-num::before{background:var(--glacier2)}
@@ -318,8 +317,9 @@ tr.star td{background:rgba(148,101,38,.08)}
   .photo{height:58vw!important}
   .cols>.photo,.ba2 .photo,.seasons2 .photo,.feat .photo{height:44vw!important}
   .manif__img{height:78vw!important}
-  .plan{height:auto!important;padding:2mm;display:block}
-  .plan img{max-height:none;width:100%;height:auto}
+  .photo.plan{height:auto!important;padding:0;display:block}
+  .photo.plan img{max-height:none;width:100%;height:auto}
+  .photo.plan .cap{position:static;background:none;color:var(--gris);padding:1.5mm 0 0;max-width:none}
   .bleed{margin-left:-6mm;margin-right:-6mm;width:calc(100% + 12mm)}
   .bleed .cap{left:6mm}
   /* Les chiffres passent en lignes : trois colonnes a cette largeur cassent
@@ -437,11 +437,12 @@ tr.star td{background:rgba(148,101,38,.08)}
   <p class="body">Le domaine monte à trois mille six cents mètres sur glacier, quand la plupart des stations plafonnent bien plus bas. C'est l'argument de l'enneigement, et il vaut de plus en plus cher à mesure que les hivers deviennent incertains.</p>
   <p class="body">Le téléphérique Jandri 3S, en service depuis le 30 novembre 2024, relie 1 650 m à 3 200 m en dix-sept minutes contre quarante auparavant, avec un débit porté de 1 700 à 3 000 personnes par heure.</p>
 </div>
-<div class="sais">
-  <div class="sais__c sais__h"><svg class="g" aria-hidden="true"><use href="#g-flocon" /></svg><strong>L'hiver</strong><p>De fin novembre à début juillet, sur un domaine qui monte au glacier. On skie encore début juillet quand les autres stations sont fermées depuis deux mois.</p></div>
-  <div class="sais__c sais__e"><svg class="g" aria-hidden="true"><use href="#g-sapin" /></svg><strong>L'été</strong><p>Bike park, sentiers aux portes du Parc des Écrins, ski d'été sur le glacier. C'est ce qui explique que le chalet travaille l'hiver comme l'été.</p></div>
+<div class="quote" style="margin-top:6mm"><p>On skie encore début juillet, quand les autres stations sont fermées depuis deux mois.</p><span>Ski d'été sur le glacier</span></div>
+<div class="sais" style="margin-top:6mm">
+  <div class="sais__c sais__h"><svg class="g" aria-hidden="true"><use href="#g-flocon" /></svg><strong>L'hiver</strong><p>De fin novembre à début juillet, sur un domaine qui monte au glacier.</p></div>
+  <div class="sais__c sais__e"><svg class="g" aria-hidden="true"><use href="#g-sapin" /></svg><strong>L'été</strong><p>Bike park et sentiers aux portes du Parc des Écrins. Le chalet travaille l'hiver comme l'été.</p></div>
 </div>
-<div class="photo plan grow" style="margin-top:6mm"><img src="/assets/img/lieu-carte-1400.jpg" alt="" loading="lazy" decoding="async" /><span class="cap">Le domaine, entre l'Oisans et le parc des Écrins</span></div>
+<div class="photo bleed grow" style="margin-top:7mm;max-height:64mm"><img src="/assets/img/lieu-carte-1400.jpg" alt="" loading="lazy" decoding="async" /><span class="cap">Le domaine, entre l'Oisans et le parc des Écrins</span></div>
 <div class="brand-foot">CHALET 6511</div><div class="page-num">05</div>
 </section><section class="page" data-page="6">
 <div class="rh"><svg class="g" aria-hidden="true"><use href="#g-sommet" /></svg><b>Chalet 6511</b><i></i><span>III · Norma</span></div>
@@ -531,9 +532,9 @@ tr.star td{background:rgba(148,101,38,.08)}
 <div class="rh"><svg class="g" aria-hidden="true"><use href="#g-sommet" /></svg><b>Chalet 6511</b><i></i><span>V · Les plans</span></div>
 <div class="eyebrow">Les plans</div>
 <h2 class="h2">Tous les niveaux, <em>relevés au Matterport.</em></h2><div class="rule"></div>
-<div class="cols" style="margin-top:2mm">
-  <div class="photo plan" style="height:120mm"><img src="/assets/img/plan-etage-1-828.jpg" alt="" loading="lazy" decoding="async" /><span class="cap">Un niveau de Norma</span></div>
-  <div class="photo plan" style="height:120mm"><img src="/assets/img/plan-etage-2-828.jpg" alt="" loading="lazy" decoding="async" /><span class="cap">Un niveau de Gilda</span></div>
+<div class="cols bleed" style="margin-top:3mm;gap:4mm">
+  <div class="photo plan" style="height:106mm"><img src="/assets/img/plan-etage-1-1400.jpg" alt="" loading="lazy" decoding="async" /><span class="cap">Un niveau de Norma</span></div>
+  <div class="photo plan" style="height:106mm"><img src="/assets/img/plan-etage-2-1400.jpg" alt="" loading="lazy" decoding="async" /><span class="cap">Un niveau de Gilda</span></div>
 </div>
 <div class="quote" style="margin-top:7mm"><p>Chaque niveau a été relevé au Matterport : les volumes sont vérifiables avant la visite.</p><span>Les deux parties, niveau par niveau</span></div>
 <div class="h3" style="margin-top:7mm"><svg class="g" aria-hidden="true"><use href="#g-chalet" /></svg>Remis sur demande</div>
