@@ -344,7 +344,7 @@ def build():
             f'<section class="page{(" " + cls) if cls else ""}{active}" data-page="{num[0]}">\n{body}\n{f}\n</section>')
 
     # 01 — Couverture
-    page(f'''{img("norma-terrasse", 1400)}
+    page(f'''{img("norma-salle-a-manger", 1400)}
 <div class="cover__c">
   <div class="cover__brand"><img src="/assets/brand/prodigio-blanc.png" alt="Prodigio" /><small>Immobilier d'exception</small></div>
   <div class="cover__title">
